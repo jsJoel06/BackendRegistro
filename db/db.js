@@ -1,4 +1,3 @@
-
 const { Pool } = require('pg');
 
 const pool = new Pool({
@@ -11,12 +10,25 @@ const pool = new Pool({
 
 async function coneccionDB() {
     try {
-       
+        // Probar conexión
         await pool.query('SELECT NOW()');
         console.log('BD conectada correctamente...');
+
+       
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS persona (
+                id SERIAL PRIMARY KEY,
+                nombre VARCHAR(100) NOT NULL,
+                correo VARCHAR(100),
+                edad INT,
+                fecha_registro DATE
+            );
+        `);
+        console.log('Tabla persona verificada/creada correctamente!');
+
         return pool; 
     } catch (err) {
-        console.error('Error al conectar a Postgres: ', err);
+        console.error('Error al conectar o crear la tabla en Postgres: ', err);
         throw err;
     }
 }
